@@ -1,956 +1,367 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Driftless Incorporated | Digital Productivity Tools | LockedIn Focus App</title>
-  <meta name="description" content="Driftless Incorporated builds digital productivity tools for intentional technology use. Explore LockedIn, our Android focus app in active prototype testing.">
-  <meta name="theme-color" content="#0a0a0a">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090a0c">
+  <meta name="description" content="Driftless builds technology for the future of human work, learning and creation. LockedIn is our first product: a digital environment designed to help people do meaningful work with intention.">
   <link rel="canonical" href="https://driftlessinc.com/">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Driftless Incorporated">
-  <meta property="og:title" content="Driftless Incorporated | Technology That Works for You">
-  <meta property="og:description" content="Practical digital productivity tools. LockedIn helps you commit to focused work by restricting distracting apps for a chosen duration.">
+  <meta property="og:title" content="Driftless — Expanding what people can do">
+  <meta property="og:description" content="Technology for the way humanity will work, learn and create.">
   <meta property="og:url" content="https://driftlessinc.com/">
-  <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Driftless Incorporated">
-  <meta name="twitter:description" content="Digital productivity tools for intentional technology use. Explore LockedIn.">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230a0a0a'/%3E%3Crect x='8' y='8' width='16' height='16' rx='3' fill='%238b9dff'/%3E%3C/svg%3E">
+  <meta name="twitter:card" content="summary">
+  <title>Driftless Incorporated — Expanding what people can do</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='10' fill='%23090a0c'/%3E%3Cpath d='M10 10h20v20H10z' fill='none' stroke='%23c7d2fe' stroke-width='2'/%3E%3Cpath d='M16 20h8M20 16v8' stroke='%23c7d2fe' stroke-width='2'/%3E%3C/svg%3E">
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #090a0c;
+      --panel: #101216;
+      --panel-2: #151920;
+      --line: rgba(255,255,255,.11);
+      --line-strong: rgba(255,255,255,.2);
+      --white: #f4f5f7;
+      --muted: #a1a8b3;
+      --dim: #737c89;
+      --accent: #c7d2fe;
+      --accent-2: #8da4ff;
+      --max: 1160px;
+      --sans: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      --mono: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 88px; }
+    body { margin: 0; background: var(--bg); color: var(--white); font: 16px/1.65 var(--sans); -webkit-font-smoothing: antialiased; }
+    a { color: inherit; }
+    button { font: inherit; }
+    .wrap { width: min(var(--max), calc(100% - 48px)); margin-inline: auto; }
+    .topbar { position: sticky; top: 0; z-index: 20; border-bottom: 1px solid var(--line); background: rgba(9,10,12,.84); backdrop-filter: blur(18px); }
+    .nav { height: 76px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+    .brand { display: inline-flex; align-items: center; gap: 12px; text-decoration: none; font-weight: 650; letter-spacing: -.035em; }
+    .mark { width: 27px; height: 27px; border: 1px solid rgba(199,210,254,.65); border-radius: 8px; display: grid; place-items: center; color: var(--accent); font-size: 16px; line-height: 1; }
+    .brand span:last-child { font-size: 15px; }
+    .navlinks { display: flex; align-items: center; gap: 32px; }
+    .navlinks a { color: var(--muted); text-decoration: none; font-size: 13px; transition: color .2s; }
+    .navlinks a:hover { color: var(--white); }
+    .navlinks .navcontact { color: var(--white); border: 1px solid var(--line-strong); padding: 9px 15px; border-radius: 5px; }
+    .menu-button { display: none; border: 1px solid var(--line-strong); color: var(--white); background: transparent; border-radius: 6px; padding: 8px 11px; }
+    .hero { position: relative; overflow: hidden; padding: 132px 0 112px; }
+    .hero:before { content: ""; position: absolute; width: 760px; height: 600px; right: -300px; top: -270px; background: radial-gradient(ellipse, rgba(111,137,255,.16), transparent 68%); pointer-events: none; }
+    .hero-inner { position: relative; max-width: 930px; }
+    .kicker { display: inline-flex; align-items: center; gap: 11px; color: var(--accent); font: 11px/1.4 var(--mono); letter-spacing: .16em; text-transform: uppercase; }
+    .kicker:before { content: ""; width: 26px; height: 1px; background: var(--accent-2); }
+    h1 { max-width: 920px; margin: 27px 0 25px; font-size: clamp(48px, 8vw, 94px); line-height: .99; letter-spacing: -.075em; font-weight: 560; }
+    h1 em { color: var(--accent); font-style: normal; }
+    .hero-copy { max-width: 640px; color: var(--muted); font-size: clamp(17px, 2vw, 20px); line-height: 1.7; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 36px; }
+    .button { display: inline-flex; align-items: center; justify-content: center; min-height: 47px; padding: 0 19px; border-radius: 5px; text-decoration: none; font-size: 13px; font-weight: 600; transition: transform .2s, background .2s, border-color .2s; }
+    .button:hover { transform: translateY(-2px); }
+    .button.primary { color: #0a0b0e; background: var(--white); }
+    .button.primary:hover { background: var(--accent); }
+    .button.secondary { color: var(--white); border: 1px solid var(--line-strong); }
+    .button.secondary:hover { border-color: var(--accent); }
+    .hero-foot { margin-top: 76px; padding-top: 18px; border-top: 1px solid var(--line); display: flex; flex-wrap: wrap; gap: 12px 34px; color: var(--dim); font: 10px var(--mono); letter-spacing: .1em; text-transform: uppercase; }
+    section { padding: 108px 0; border-top: 1px solid var(--line); }
+    .section-head { display: grid; grid-template-columns: .8fr 1.2fr; gap: 50px; align-items: start; margin-bottom: 62px; }
+    .section-index { color: var(--accent); font: 11px var(--mono); letter-spacing: .14em; text-transform: uppercase; padding-top: 9px; }
+    h2 { margin: 0; max-width: 760px; font-size: clamp(34px, 5vw, 58px); line-height: 1.08; letter-spacing: -.06em; font-weight: 540; }
+    .section-intro { grid-column: 2; max-width: 650px; margin: -25px 0 0; color: var(--muted); font-size: 17px; }
+    .thesis { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; background: var(--line); border: 1px solid var(--line); }
+    .thesis article { background: var(--bg); padding: 34px; min-height: 230px; }
+    .thesis .number { color: var(--accent); font: 11px var(--mono); }
+    .thesis h3 { margin: 26px 0 10px; font-size: 21px; letter-spacing: -.035em; font-weight: 550; }
+    .thesis p { max-width: 440px; margin: 0; color: var(--muted); font-size: 14px; }
+    .statement { margin: 56px 0 0; max-width: 880px; color: var(--white); font-size: clamp(23px, 3.5vw, 37px); line-height: 1.35; letter-spacing: -.04em; }
+    .statement span { color: var(--accent); }
+    .product-section { background: linear-gradient(180deg, rgba(17,20,28,.42), transparent 70%); }
+    .product-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 30px; margin-bottom: 42px; }
+    .product-name { display: flex; align-items: center; gap: 15px; }
+    .product-symbol { width: 48px; height: 48px; display: grid; place-items: center; border: 1px solid var(--line-strong); border-radius: 12px; color: var(--accent); font-size: 23px; }
+    .product-name h3 { margin: 0; font-size: 28px; letter-spacing: -.05em; font-weight: 580; }
+    .product-name p { margin: 1px 0 0; color: var(--dim); font: 10px var(--mono); letter-spacing: .12em; text-transform: uppercase; }
+    .status { display: inline-flex; align-items: center; gap: 9px; border: 1px solid var(--line-strong); border-radius: 99px; padding: 8px 12px; color: var(--muted); font: 10px var(--mono); letter-spacing: .08em; text-transform: uppercase; white-space: nowrap; }
+    .status:before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: #b8c5ff; box-shadow: 0 0 0 4px rgba(184,197,255,.1); }
+    .product-grid { display: grid; grid-template-columns: 1.15fr .85fr; gap: 18px; }
+    .product-main, .product-side { border: 1px solid var(--line); background: var(--panel); border-radius: 8px; }
+    .product-main { padding: clamp(26px, 4vw, 44px); }
+    .product-main h3 { max-width: 590px; margin: 0 0 17px; font-size: clamp(27px, 3.5vw, 42px); line-height: 1.13; letter-spacing: -.05em; font-weight: 540; }
+    .product-main p { max-width: 600px; color: var(--muted); font-size: 15px; }
+    .product-side { padding: 30px; }
+    .side-label { color: var(--dim); font: 10px var(--mono); letter-spacing: .13em; text-transform: uppercase; margin-bottom: 18px; }
+    .capability { padding: 16px 0; border-top: 1px solid var(--line); }
+    .capability strong { display: block; font-size: 14px; font-weight: 560; margin-bottom: 4px; }
+    .capability span { display: block; color: var(--muted); font-size: 12px; }
+    .status-note { margin-top: 18px; padding: 17px 18px; border-left: 2px solid var(--accent-2); background: rgba(141,164,255,.07); color: var(--muted); font-size: 12px; }
+    .status-note strong { color: var(--white); font-weight: 600; }
+    .horizon-grid { display: grid; grid-template-columns: repeat(3, 1fr); border: 1px solid var(--line); }
+    .horizon { padding: 29px; border-right: 1px solid var(--line); }
+    .horizon:last-child { border-right: 0; }
+    .horizon .phase { color: var(--accent); font: 10px var(--mono); letter-spacing: .13em; text-transform: uppercase; }
+    .horizon h3 { margin: 24px 0 10px; font-size: 19px; font-weight: 550; letter-spacing: -.03em; }
+    .horizon p { margin: 0; color: var(--muted); font-size: 13px; }
+    .horizon small { display: block; margin-top: 20px; color: var(--dim); font: 10px var(--mono); }
+    .principle { display: grid; grid-template-columns: .8fr 1.2fr; gap: 50px; }
+    .principle blockquote { margin: 0; max-width: 780px; font-size: clamp(25px, 4vw, 43px); line-height: 1.28; letter-spacing: -.05em; }
+    .principle blockquote span { color: var(--accent); }
+    .principle-copy { max-width: 590px; color: var(--muted); font-size: 15px; }
+    .principle-copy p { margin: 0 0 17px; }
+    .about { display: grid; grid-template-columns: 1.2fr .8fr; gap: 60px; }
+    .about-copy { max-width: 680px; color: var(--muted); font-size: 16px; }
+    .about-copy p { margin: 0 0 18px; }
+    .about-aside { border-top: 1px solid var(--line); }
+    .fact { display: flex; justify-content: space-between; gap: 20px; padding: 17px 0; border-bottom: 1px solid var(--line); font-size: 12px; }
+    .fact span:first-child { color: var(--dim); }
+    .fact span:last-child { color: var(--white); text-align: right; }
+    .contact { display: grid; grid-template-columns: 1fr 1fr; gap: 50px; align-items: end; }
+    .contact h2 { max-width: 580px; }
+    .contact-right { border-top: 1px solid var(--line); padding-top: 22px; }
+    .contact-right p { color: var(--muted); font-size: 14px; }
+    .email { display: inline-block; margin-top: 7px; color: var(--white); text-decoration: none; font-size: 18px; border-bottom: 1px solid var(--line-strong); padding-bottom: 4px; }
+    .email:hover { color: var(--accent); border-color: var(--accent); }
+    footer { border-top: 1px solid var(--line); padding: 25px 0 32px; }
+    .footer-inner { display: flex; justify-content: space-between; align-items: center; gap: 20px; color: var(--dim); font-size: 11px; }
+    .footer-links { display: flex; gap: 22px; }
+    .footer-links a { color: var(--muted); text-decoration: none; }
+    .footer-links a:hover { color: var(--white); }
+    @media (max-width: 760px) {
+      .wrap { width: min(var(--max), calc(100% - 36px)); }
+      .nav { height: 68px; }
+      .navlinks { display: none; position: absolute; top: 68px; left: 0; right: 0; padding: 12px 18px 20px; background: #0b0c0f; border-bottom: 1px solid var(--line); flex-direction: column; align-items: stretch; gap: 0; }
+      .navlinks.open { display: flex; }
+      .navlinks a { padding: 13px 4px; border-bottom: 1px solid var(--line); }
+      .navlinks .navcontact { border: 0; padding: 13px 4px; }
+      .menu-button { display: inline-flex; }
+      .hero { padding: 94px 0 70px; }
+      .hero-foot { margin-top: 55px; }
+      section { padding: 76px 0; }
+      .section-head { grid-template-columns: 1fr; gap: 19px; margin-bottom: 38px; }
+      .section-intro { grid-column: 1; margin: 0; }
+      .thesis { grid-template-columns: 1fr; }
+      .thesis article { min-height: auto; padding: 27px; }
+      .thesis h3 { margin-top: 18px; }
+      .product-top { flex-direction: column; }
+      .product-grid { grid-template-columns: 1fr; }
+      .horizon-grid { grid-template-columns: 1fr; }
+      .horizon { border-right: 0; border-bottom: 1px solid var(--line); }
+      .horizon:last-child { border-bottom: 0; }
+      .principle, .about, .contact { grid-template-columns: 1fr; gap: 28px; }
+      .footer-inner { align-items: flex-start; flex-direction: column; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; }
+    }
+  </style>
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@type": "Organization",
     "name": "Driftless Incorporated",
     "url": "https://driftlessinc.com/",
-    "email": "mailto:hello@driftlessinc.com",
-    "description": "Technology company building digital productivity tools for intentional technology use."
+    "email": "hello@driftlessinc.com",
+    "description": "Driftless builds technology for the future of human work, learning and creation."
   }
   </script>
-  <style>
-    :root {
-      --bg: #0a0a0a;
-      --bg-elev: #111111;
-      --bg-card: #141414;
-      --border: #1f1f1f;
-      --border-strong: #2a2a2a;
-      --text: #ffffff;
-      --text-muted: #a1a1a1;
-      --text-dim: #6b6b6b;
-      --accent: #8b9dff;
-      --accent-soft: rgba(139, 157, 255, 0.12);
-      --radius: 12px;
-      --max: 1120px;
-      --font: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, "Helvetica Neue", Arial, sans-serif;
-      --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-    }
-    *, *::before, *::after { box-sizing: border-box; }
-    html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; scroll-padding-top: 80px; }
-    body {
-      margin: 0; font-family: var(--font); background: var(--bg); color: var(--text);
-      line-height: 1.6; font-size: 16px; -webkit-font-smoothing: antialiased; overflow-x: hidden;
-    }
-    img, svg { display: block; max-width: 100%; }
-    a { color: inherit; }
-    .container { width: 100%; max-width: var(--max); margin: 0 auto; padding: 0 20px; }
-    section { padding: 96px 0; border-top: 1px solid var(--border); }
-    h1, h2, h3 { margin: 0; font-weight: 600; letter-spacing: -0.02em; line-height: 1.15; }
-    h1 { font-size: clamp(2.2rem, 6vw, 4.2rem); }
-    h2 { font-size: clamp(1.7rem, 4vw, 2.6rem); }
-    h3 { font-size: 1.15rem; letter-spacing: -0.01em; }
-    p { margin: 0 0 1em; color: var(--text-muted); }
-    .eyebrow {
-      display: inline-block; font-family: var(--mono); font-size: 0.75rem; letter-spacing: 0.12em;
-      text-transform: uppercase; color: var(--accent); margin-bottom: 16px;
-    }
-    .section-head { max-width: 680px; margin-bottom: 56px; }
-    .section-lead { font-size: 1.05rem; margin-top: 16px; }
-    .muted-note { font-size: 0.85rem; color: var(--text-dim); }
-
-    .btn {
-      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
-      padding: 13px 22px; border-radius: 8px; font: inherit; font-size: 0.95rem; font-weight: 500;
-      text-decoration: none; border: 1px solid transparent; cursor: pointer;
-      transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
-    }
-    .btn-primary { background: var(--text); color: var(--bg); }
-    .btn-primary:hover { background: #e6e6e6; }
-    .btn-ghost { background: transparent; color: var(--text); border-color: var(--border-strong); }
-    .btn-ghost:hover { border-color: var(--text-muted); }
-    .btn[aria-disabled="true"] { opacity: 0.55; cursor: not-allowed; pointer-events: none; }
-    :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
-
-    /* Navigation */
-    .site-header {
-      position: sticky; top: 0; z-index: 100; background: rgba(10,10,10,0.82);
-      backdrop-filter: saturate(140%) blur(12px); -webkit-backdrop-filter: saturate(140%) blur(12px);
-      border-bottom: 1px solid var(--border);
-    }
-    .nav { display: flex; align-items: center; justify-content: space-between; height: 64px; }
-    .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; font-weight: 600; letter-spacing: -0.01em; }
-    .brand-mark { width: 22px; height: 22px; border-radius: 6px; background: var(--accent); flex-shrink: 0; }
-    .nav-links { display: none; list-style: none; margin: 0; padding: 0; gap: 28px; }
-    .nav-links a { text-decoration: none; color: var(--text-muted); font-size: 0.92rem; transition: color 0.2s; }
-    .nav-links a:hover { color: var(--text); }
-    .nav-cta { display: none; }
-    .nav-toggle {
-      display: inline-flex; flex-direction: column; justify-content: center; align-items: center; gap: 5px;
-      width: 42px; height: 42px; background: none; border: 1px solid var(--border-strong); border-radius: 8px; cursor: pointer; padding: 0;
-    }
-    .nav-toggle span { display: block; width: 18px; height: 1.5px; background: var(--text); transition: transform 0.25s, opacity 0.25s; }
-    .nav-toggle[aria-expanded="true"] span:nth-child(1) { transform: translateY(6.5px) rotate(45deg); }
-    .nav-toggle[aria-expanded="true"] span:nth-child(2) { opacity: 0; }
-    .nav-toggle[aria-expanded="true"] span:nth-child(3) { transform: translateY(-6.5px) rotate(-45deg); }
-    .mobile-menu { display: none; border-top: 1px solid var(--border); background: var(--bg); }
-    .mobile-menu.open { display: block; }
-    .mobile-menu ul { list-style: none; margin: 0; padding: 4px 20px 16px; }
-    .mobile-menu a { display: block; padding: 14px 0; text-decoration: none; color: var(--text-muted); border-bottom: 1px solid var(--border); }
-    .mobile-menu li:last-child a { border-bottom: none; }
-    @media (min-width: 880px) {
-      .nav-links { display: flex; }
-      .nav-cta { display: inline-flex; padding: 8px 16px; font-size: 0.875rem; }
-      .nav-toggle, .mobile-menu { display: none !important; }
-    }
-
-    /* Hero */
-    .hero { border-top: none; padding: 104px 0 96px; position: relative; overflow: hidden; }
-    .hero::before {
-      content: ""; position: absolute; inset: -20% -10% auto auto; width: 620px; height: 620px;
-      background: radial-gradient(circle, rgba(139,157,255,0.14), transparent 65%); pointer-events: none;
-    }
-    .hero h1 { max-width: 880px; position: relative; }
-    .hero .lead { font-size: clamp(1.05rem, 2vw, 1.25rem); max-width: 640px; margin-top: 24px; }
-    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 36px; position: relative; }
-    .status-pill {
-      display: inline-flex; align-items: center; gap: 10px; margin-top: 40px; padding: 8px 14px;
-      border: 1px solid var(--border-strong); border-radius: 999px; font-size: 0.85rem; color: var(--text-muted);
-      background: var(--bg-elev); position: relative;
-    }
-    .status-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 4px var(--accent-soft); }
-
-    /* Philosophy / audience cards */
-    .audience-grid { display: grid; gap: 16px; grid-template-columns: 1fr; }
-    .audience-card {
-      padding: 28px; border: 1px solid var(--border); border-radius: var(--radius); background: var(--bg-card);
-      display: flex; flex-direction: column; gap: 12px;
-    }
-    .audience-card .icon {
-      width: 40px; height: 40px; border-radius: 10px; background: var(--accent-soft);
-      display: grid; place-items: center; color: var(--accent);
-    }
-    .audience-card .icon svg { width: 20px; height: 20px; }
-    .audience-card p { margin: 0; font-size: 0.95rem; }
-    .philosophy-statement { font-size: clamp(1.1rem, 2.2vw, 1.4rem); color: var(--text); margin-top: 32px; max-width: 760px; }
-    @media (min-width: 640px) { .audience-grid { grid-template-columns: repeat(2, 1fr); } }
-    @media (min-width: 1000px) { .audience-grid { grid-template-columns: repeat(3, 1fr); } }
-
-    /* Vision */
-    .vision-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 0; border-top: 1px solid var(--border); }
-    .vision-list li {
-      display: grid; grid-template-columns: 48px 1fr; gap: 16px; padding: 24px 0; border-bottom: 1px solid var(--border);
-    }
-    .vision-list .num { font-family: var(--mono); font-size: 0.85rem; color: var(--accent); padding-top: 4px; }
-    .vision-list strong { display: block; font-size: 1.05rem; font-weight: 500; color: var(--text); margin-bottom: 4px; }
-    .vision-list span { font-size: 0.95rem; color: var(--text-muted); }
-    .vision-tag { font-family: var(--mono); font-size: 0.72rem; color: var(--text-dim); margin-top: 8px; display: block; }
-
-    /* LockedIn */
-    .card { padding: 32px; border: 1px solid var(--border); border-radius: var(--radius); background: var(--bg-card); }
-    .card h3 { margin-bottom: 12px; }
-    .card p { margin: 0; font-size: 0.95rem; }
-    .product-grid { display: grid; gap: 20px; grid-template-columns: 1fr; }
-    .steps { display: grid; gap: 16px; grid-template-columns: 1fr; margin-top: 8px; }
-    .step { padding: 28px; border: 1px solid var(--border); border-radius: var(--radius); background: var(--bg-elev); position: relative; }
-    .step .step-num { font-family: var(--mono); font-size: 0.8rem; color: var(--accent); display: block; margin-bottom: 16px; }
-    .step h3 { margin-bottom: 8px; }
-    .step p { margin: 0; font-size: 0.93rem; }
-    .features { list-style: none; margin: 0; padding: 0; display: grid; gap: 0; grid-template-columns: 1fr; }
-    .features li { padding: 20px 0; border-top: 1px solid var(--border); }
-    .features li:first-child { border-top: none; padding-top: 0; }
-    .features strong { display: block; color: var(--text); font-weight: 500; margin-bottom: 4px; }
-    .features span { color: var(--text-muted); font-size: 0.93rem; }
-    .status-list { list-style: none; margin: 0; padding: 0; }
-    .status-list li {
-      display: flex; justify-content: space-between; align-items: center; gap: 16px;
-      padding: 14px 0; border-top: 1px solid var(--border); font-size: 0.93rem;
-    }
-    .status-list li:first-child { border-top: none; padding-top: 0; }
-    .status-list span:first-child { color: var(--text-muted); }
-    .tag { font-family: var(--mono); font-size: 0.75rem; padding: 3px 9px; border-radius: 4px; border: 1px solid var(--border-strong); color: var(--text-muted); white-space: nowrap; }
-    .tag.active { color: var(--accent); border-color: rgba(139,157,255,0.35); background: var(--accent-soft); }
-    .notice {
-      margin-top: 24px; padding: 20px; border: 1px solid var(--border-strong); border-left: 3px solid var(--accent);
-      border-radius: var(--radius); background: var(--bg-elev);
-    }
-    .notice strong { display: block; color: var(--text); font-weight: 500; margin-bottom: 8px; }
-    .notice p { margin: 0 0 10px; font-size: 0.9rem; }
-    .notice p:last-child { margin-bottom: 0; }
-    .code-box {
-      margin-top: 20px; padding: 20px; border: 1px dashed var(--border-strong); border-radius: var(--radius); background: var(--bg-elev);
-    }
-    .code-box .label { font-size: 0.78rem; color: var(--text-dim); text-transform: uppercase; letter-spacing: 0.1em; display: block; margin-bottom: 8px; }
-    .code { font-family: var(--mono); font-size: 1.1rem; letter-spacing: 0.08em; color: var(--text); word-break: break-all; }
-    .code-box p { margin: 12px 0 0; font-size: 0.85rem; color: var(--text-dim); }
-
-    /* Device concept illustration */
-    .concept-wrap {
-      border: 1px solid var(--border); border-radius: var(--radius); background:
-        radial-gradient(circle at 50% 0%, rgba(139,157,255,0.12), transparent 60%), var(--bg-card);
-      padding: 40px 20px; display: flex; flex-direction: column; align-items: center; gap: 20px;
-    }
-    .concept-wrap svg { width: 100%; max-width: 560px; height: auto; }
-    .concept-caption { font-size: 0.8rem; color: var(--text-dim); text-align: center; margin: 0; font-family: var(--mono); }
-
-    /* Ecosystem / roadmap */
-    .platforms { display: grid; gap: 16px; grid-template-columns: 1fr; }
-    .platform {
-      padding: 24px; border: 1px solid var(--border); border-radius: var(--radius); background: var(--bg-card);
-    }
-    .platform .platform-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
-    .platform h3 { font-size: 1rem; }
-    .platform p { margin: 0; font-size: 0.92rem; }
-    .platform.current { border-color: rgba(139,157,255,0.4); background: var(--accent-soft); }
-    @media (min-width: 640px) { .platforms { grid-template-columns: repeat(2, 1fr); } }
-    @media (min-width: 1000px) { .platforms { grid-template-columns: repeat(5, 1fr); } }
-
-    /* Process */
-    .process { list-style: none; margin: 0; padding: 0; display: grid; gap: 0; grid-template-columns: 1fr; position: relative; }
-    .process li { padding: 24px 0; border-top: 1px solid var(--border); }
-    .process .p-num { font-family: var(--mono); color: var(--accent); font-size: 0.8rem; display: block; margin-bottom: 8px; }
-    .process h3 { margin-bottom: 6px; }
-    .process p { margin: 0; font-size: 0.93rem; }
-    @media (min-width: 880px) {
-      .process { grid-template-columns: repeat(5, 1fr); gap: 24px; }
-      .process li { border-top: 1px solid var(--accent); padding-top: 24px; }
-    }
-
-    /* Why / differentiators */
-    .diff-grid { display: grid; gap: 16px; grid-template-columns: 1fr; }
-    .diff {
-      padding: 26px; border: 1px solid var(--border); border-radius: var(--radius); background: var(--bg-card);
-    }
-    .diff .tag-label { font-family: var(--mono); font-size: 0.72rem; color: var(--accent); letter-spacing: 0.1em; display: block; margin-bottom: 14px; }
-    .diff h3 { margin-bottom: 8px; }
-    .diff p { margin: 0; font-size: 0.93rem; }
-    @media (min-width: 760px) { .diff-grid { grid-template-columns: repeat(2, 1fr); } }
-
-    /* About */
-    .about-grid { display: grid; gap: 40px; grid-template-columns: 1fr; }
-    .about-body p { font-size: 1rem; }
-    .about-facts { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--border); }
-    .about-facts li { display: flex; justify-content: space-between; gap: 16px; padding: 16px 0; border-bottom: 1px solid var(--border); font-size: 0.93rem; }
-    .about-facts span:first-child { color: var(--text-dim); }
-    .about-facts span:last-child { color: var(--text); text-align: right; }
-    @media (min-width: 880px) { .about-grid { grid-template-columns: 1.2fr 0.8fr; } }
-
-    /* Contact */
-    .contact-grid { display: grid; gap: 48px; grid-template-columns: 1fr; }
-    .contact-email {
-      display: inline-block; margin-top: 12px; font-family: var(--mono); font-size: 0.95rem; color: var(--text);
-      text-decoration: none; border-bottom: 1px solid var(--border-strong); padding-bottom: 2px;
-    }
-    .contact-email:hover { border-color: var(--accent); color: var(--accent); }
-    .contact-list { list-style: none; padding: 0; margin: 24px 0 0; display: grid; gap: 10px; }
-    .contact-list li { font-size: 0.93rem; color: var(--text-muted); padding-left: 18px; position: relative; }
-    .contact-list li::before { content: ""; position: absolute; left: 0; top: 10px; width: 6px; height: 6px; border-radius: 50%; background: var(--accent); }
-    form.contact-form { display: grid; gap: 16px; }
-    .form-row { display: grid; gap: 16px; grid-template-columns: 1fr; }
-    .field { display: grid; gap: 8px; }
-    .field label { font-size: 0.85rem; color: var(--text-muted); }
-    .field label .opt { color: var(--text-dim); }
-    .field input, .field select, .field textarea {
-      width: 100%; font: inherit; font-size: 16px; color: var(--text); background: var(--bg-elev);
-      border: 1px solid var(--border-strong); border-radius: 8px; padding: 12px 14px; transition: border-color 0.2s;
-    }
-    .field select { appearance: none; background-image: linear-gradient(45deg, transparent 50%, var(--text-muted) 50%), linear-gradient(135deg, var(--text-muted) 50%, transparent 50%); background-position: calc(100% - 18px) 55%, calc(100% - 13px) 55%; background-size: 5px 5px; background-repeat: no-repeat; }
-    .field textarea { min-height: 140px; resize: vertical; }
-    .field input::placeholder, .field textarea::placeholder { color: var(--text-dim); }
-    .field input:focus, .field select:focus, .field textarea:focus { outline: none; border-color: var(--accent); }
-    .form-note { font-size: 0.82rem; color: var(--text-dim); margin: 0; }
-    .form-error { display: none; color: #ffb4b4; font-size: 0.88rem; margin: 0; }
-    .form-error.visible { display: block; }
-    @media (min-width: 880px) {
-      .contact-grid { grid-template-columns: 0.85fr 1.15fr; }
-      .form-row { grid-template-columns: 1fr 1fr; }
-    }
-
-    /* Footer */
-    .site-footer { border-top: 1px solid var(--border); padding: 56px 0 48px; font-size: 0.875rem; }
-    .footer-inner { display: grid; gap: 40px; grid-template-columns: 1fr; }
-    .footer-brand p { margin: 12px 0 0; font-size: 0.9rem; max-width: 320px; }
-    .footer-col h4 { margin: 0 0 14px; font-size: 0.78rem; font-family: var(--mono); letter-spacing: 0.1em; text-transform: uppercase; color: var(--text-dim); font-weight: 500; }
-    .footer-col ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
-    .footer-col a { color: var(--text-muted); text-decoration: none; }
-    .footer-col a:hover { color: var(--text); }
-    .footer-bottom {
-      margin-top: 48px; padding-top: 24px; border-top: 1px solid var(--border); display: flex; flex-wrap: wrap;
-      justify-content: space-between; gap: 12px; color: var(--text-dim); font-size: 0.82rem;
-    }
-    @media (min-width: 760px) { .footer-inner { grid-template-columns: 1.4fr 1fr 1fr 1fr; } }
-
-    /* Legal placeholders */
-    .legal { padding: 64px 0; }
-    .legal article { max-width: 760px; }
-    .legal h3 { margin-top: 32px; }
-
-    @media (prefers-reduced-motion: reduce) {
-      html { scroll-behavior: auto; }
-      *, *::before, *::after { transition: none !important; animation: none !important; }
-    }
-  </style>
 </head>
 <body>
-
-  <a href="#main" class="skip-link" style="position:absolute;left:-9999px;">Skip to content</a>
-
-  <header class="site-header">
-    <div class="container nav">
-      <a href="#top" class="brand" aria-label="Driftless Incorporated home">
-        <span class="brand-mark" aria-hidden="true"></span>
-        <span>Driftless</span>
-      </a>
-      <nav aria-label="Primary">
-        <ul class="nav-links">
-          <li><a href="#philosophy">Philosophy</a></li>
-          <li><a href="#vision">Vision</a></li>
-          <li><a href="#lockedin">LockedIn</a></li>
-          <li><a href="#about">About</a></li>
-          <li><a href="#contact">Contact</a></li>
-        </ul>
+  <header class="topbar">
+    <div class="wrap nav">
+      <a class="brand" href="#top" aria-label="Driftless home"><span class="mark">D</span><span>DRIFTLESS</span></a>
+      <button class="menu-button" type="button" aria-expanded="false" aria-controls="navlinks">Menu</button>
+      <nav class="navlinks" id="navlinks" aria-label="Main navigation">
+        <a href="#thinking">Our thinking</a>
+        <a href="#lockedin">LockedIn</a>
+        <a href="#horizon">Where we're going</a>
+        <a href="#company">Company</a>
+        <a class="navcontact" href="#contact">Get in touch ↗</a>
       </nav>
-      <a href="#lockedin" class="btn btn-ghost nav-cta">Explore LockedIn</a>
-      <button class="nav-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu">
-        <span></span><span></span><span></span>
-      </button>
     </div>
-    <nav class="mobile-menu" id="mobile-menu" aria-label="Mobile">
-      <ul>
-        <li><a href="#philosophy">Philosophy</a></li>
-        <li><a href="#vision">Vision</a></li>
-        <li><a href="#lockedin">LockedIn</a></li>
-        <li><a href="#about">About</a></li>
-        <li><a href="#contact">Contact</a></li>
-      </ul>
-    </nav>
   </header>
 
-  <main id="main">
-
-    <!-- HERO -->
-    <section class="hero" id="top">
-      <div class="container">
-        <span class="eyebrow">Driftless Incorporated</span>
-        <h1>A better relationship with technology starts here.</h1>
-        <p class="lead">
-          Technology should expand your possibilities, not compete for your attention. At Driftless, we are building
-          digital productivity tools that help people take control of their time, attention and potential.
-        </p>
+  <main id="top">
+    <div class="hero">
+      <div class="wrap hero-inner">
+        <div class="kicker">Driftless Incorporated</div>
+        <h1>Expanding what<br>people can <em>do.</em></h1>
+        <p class="hero-copy">Technology for the way humanity will work, learn and create. We build environments that bring people, knowledge, tools and intelligent systems together to help turn human potential into meaningful progress.</p>
         <div class="hero-actions">
-          <a href="#lockedin" class="btn btn-primary">Explore Our Products</a>
-          <a href="#about" class="btn btn-ghost">Discover Driftless</a>
+          <a class="button primary" href="#lockedin">Explore our first product <span aria-hidden="true">↗</span></a>
+          <a class="button secondary" href="#thinking">What we believe</a>
         </div>
-        <div class="status-pill" role="status">
-          <span class="status-dot" aria-hidden="true"></span>
-          LockedIn is in active Android prototype testing
+        <div class="hero-foot">
+          <span>Human work</span><span>Learning</span><span>Creation</span><span>Built in Africa · Designed for the world</span>
         </div>
-      </div>
-    </section>
-
-    <!-- PHILOSOPHY -->
-    <section id="philosophy" aria-labelledby="philosophy-title">
-      <div class="container">
-        <div class="section-head">
-          <span class="eyebrow">Our philosophy</span>
-          <h2 id="philosophy-title">Productivity isn't one-size-fits-all. Neither should technology be.</h2>
-          <p class="section-lead">
-            Different people define productivity differently. The needs are different, but the opportunity is shared:
-            better control over how we use technology and how we spend our time.
-          </p>
-        </div>
-
-        <div class="audience-grid">
-          <article class="audience-card">
-            <span class="icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 5h16v12H4z"/><path d="M8 21h8M12 17v4"/></svg>
-            </span>
-            <h3>Students</h3>
-            <p>For a student, productivity can mean two uninterrupted hours with the textbook open and the phone out of reach.</p>
-          </article>
-          <article class="audience-card">
-            <span class="icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></svg>
-            </span>
-            <h3>Professionals</h3>
-            <p>For a professional, it can mean protecting focused time for the work that matters most each day.</p>
-          </article>
-          <article class="audience-card">
-            <span class="icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 3v18M3 12h18"/></svg>
-            </span>
-            <h3>Creators &amp; Entrepreneurs</h3>
-            <p>For a creator or founder, it can mean shutting out the noise long enough to build something real.</p>
-          </article>
-          <article class="audience-card">
-            <span class="icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2"/><path d="M3 20c0-3 3-5 6-5s6 2 6 5M14 20c0-2 2-4 4-4"/></svg>
-            </span>
-            <h3>Families</h3>
-            <p>For a parent, it can mean setting healthier digital boundaries that the whole household can live with.</p>
-          </article>
-          <article class="audience-card">
-            <span class="icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5h6v2"/></svg>
-            </span>
-            <h3>Organizations</h3>
-            <p>For a team, it can mean an environment where people can do their best work with fewer interruptions.</p>
-          </article>
-          <article class="audience-card">
-            <span class="icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
-            </span>
-            <h3>Anyone Who Wants Less Scrolling</h3>
-            <p>Sometimes the goal is simply to spend less time on the phone and more time on what you chose.</p>
-          </article>
-        </div>
-        <p class="philosophy-statement">
-          Driftless exists to explore those needs through purpose-built products, one philosophy at a time.
-        </p>
-      </div>
-    </section>
-
-    <!-- VISION -->
-    <section id="vision" aria-labelledby="vision-title">
-      <div class="container">
-        <div class="section-head">
-          <span class="eyebrow">Our vision</span>
-          <h2 id="vision-title">One mission. A world of possibilities.</h2>
-          <p class="section-lead">
-            We are building towards a broader digital productivity ecosystem. The areas below are strategic opportunities
-            we intend to explore. They are not claims that products already exist.
-          </p>
-        </div>
-        <ol class="vision-list">
-          <li>
-            <span class="num">01</span>
-            <div>
-              <strong>Personal productivity</strong>
-              <span>Tools that help individuals manage attention, time, habits and digital distractions.</span>
-              <span class="vision-tag">Opportunity area · LockedIn is our first product here</span>
-            </div>
-          </li>
-          <li>
-            <span class="num">02</span>
-            <div>
-              <strong>Education</strong>
-              <span>Solutions that help students, educators and learning institutions create more focused digital environments.</span>
-              <span class="vision-tag">Opportunity area · Not yet in development</span>
-            </div>
-          </li>
-          <li>
-            <span class="num">03</span>
-            <div>
-              <strong>Professional productivity</strong>
-              <span>Tools that help professionals manage distractions and build better working habits.</span>
-              <span class="vision-tag">Opportunity area · Not yet in development</span>
-            </div>
-          </li>
-          <li>
-            <span class="num">04</span>
-            <div>
-              <strong>Family &amp; digital wellbeing</strong>
-              <span>Products that help families establish intentional and healthier technology habits.</span>
-              <span class="vision-tag">Opportunity area · Not yet in development</span>
-            </div>
-          </li>
-          <li>
-            <span class="num">05</span>
-            <div>
-              <strong>Organizational productivity</strong>
-              <span>Solutions that help teams and institutions create more productive digital environments.</span>
-              <span class="vision-tag">Opportunity area · Not yet in development</span>
-            </div>
-          </li>
-        </ol>
-      </div>
-    </section>
-
-    <!-- LOCKEDIN -->
-    <section id="lockedin" aria-labelledby="lockedin-title">
-      <div class="container">
-        <div class="section-head">
-          <span class="eyebrow">Flagship product</span>
-          <h2 id="lockedin-title">LockedIn</h2>
-          <p class="section-lead" style="font-size:1.2rem; color:var(--text);">Decide to focus. Lock in. Get things done.</p>
-          <p class="section-lead">
-            Knowing you should concentrate and actually concentrating are two different things. LockedIn helps you commit
-            to a period of focus by restricting access to distracting apps for a duration you choose. Commitment is made in
-            advance, rather than renegotiated every time the urge to scroll appears.
-          </p>
-        </div>
-
-        <div class="product-grid">
-          <div class="concept-wrap" role="img" aria-label="Concept illustration of an Android phone showing a LockedIn focus session countdown with distracting apps restricted">
-            <svg viewBox="0 0 560 360" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-              <defs>
-                <linearGradient id="screenGrad" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="0" stop-color="#171717"/>
-                  <stop offset="1" stop-color="#0c0c0c"/>
-                </linearGradient>
-              </defs>
-              <!-- Phone -->
-              <rect x="200" y="20" width="160" height="320" rx="26" fill="#050505" stroke="#2a2a2a" stroke-width="2"/>
-              <rect x="210" y="34" width="140" height="292" rx="18" fill="url(#screenGrad)"/>
-              <rect x="262" y="26" width="36" height="5" rx="2.5" fill="#2a2a2a"/>
-              <!-- Countdown -->
-              <text x="280" y="106" text-anchor="middle" fill="#a1a1a1" font-family="ui-monospace, Menlo, monospace" font-size="10" letter-spacing="2">FOCUS SESSION</text>
-              <text x="280" y="158" text-anchor="middle" fill="#ffffff" font-family="-apple-system, Segoe UI, Roboto, sans-serif" font-size="38" font-weight="600">24:59</text>
-              <!-- Progress ring -->
-              <circle cx="280" cy="210" r="22" fill="none" stroke="#1f1f1f" stroke-width="3"/>
-              <circle cx="280" cy="210" r="22" fill="none" stroke="#8b9dff" stroke-width="3" stroke-dasharray="90 138" transform="rotate(-90 280 210)" stroke-linecap="round"/>
-              <!-- Restricted app tiles -->
-              <g font-family="ui-monospace, Menlo, monospace" font-size="8" fill="#6b6b6b" text-anchor="middle">
-                <rect x="226" y="250" width="28" height="28" rx="7" fill="#1a1a1a" stroke="#2a2a2a"/>
-                <line x1="232" y1="256" x2="248" y2="272" stroke="#6b6b6b" stroke-width="1.5"/>
-                <line x1="248" y1="256" x2="232" y2="272" stroke="#6b6b6b" stroke-width="1.5"/>
-                <rect x="266" y="250" width="28" height="28" rx="7" fill="#1a1a1a" stroke="#2a2a2a"/>
-                <line x1="272" y1="256" x2="288" y2="272" stroke="#6b6b6b" stroke-width="1.5"/>
-                <line x1="288" y1="256" x2="272" y2="272" stroke="#6b6b6b" stroke-width="1.5"/>
-                <rect x="306" y="250" width="28" height="28" rx="7" fill="#1a1a1a" stroke="#2a2a2a"/>
-                <line x1="312" y1="256" x2="328" y2="272" stroke="#6b6b6b" stroke-width="1.5"/>
-                <line x1="328" y1="256" x2="312" y2="272" stroke="#6b6b6b" stroke-width="1.5"/>
-              </g>
-              <text x="280" y="296" text-anchor="middle" fill="#6b6b6b" font-family="ui-monospace, Menlo, monospace" font-size="8">RESTRICTED</text>
-              <text x="280" y="312" text-anchor="middle" fill="#a1a1a1" font-family="-apple-system, Segoe UI, Roboto, sans-serif" font-size="9">Calls remain available</text>
-            </svg>
-            <p class="concept-caption">Concept illustration. Not a screenshot of the released interface.</p>
-          </div>
-
-          <div class="steps" aria-label="How LockedIn works">
-            <article class="step">
-              <span class="step-num">STEP 01</span>
-              <h3>Choose your duration</h3>
-              <p>Decide how long you want to dedicate to your task.</p>
-            </article>
-            <article class="step">
-              <span class="step-num">STEP 02</span>
-              <h3>Lock in</h3>
-              <p>Activate a focus session and let LockedIn restrict access to the distracting apps you selected.</p>
-            </article>
-            <article class="step">
-              <span class="step-num">STEP 03</span>
-              <h3>Stay focused</h3>
-              <p>Spend your time on what matters without the usual temptation to open distracting apps.</p>
-            </article>
-          </div>
-
-          <div class="card">
-            <h3 style="margin-bottom:24px;">Features</h3>
-            <ul class="features">
-              <li>
-                <strong>Custom-duration focus sessions</strong>
-                <span>Set the length of each session to fit the task in front of you.</span>
-              </li>
-              <li>
-                <strong>Restriction of selected apps</strong>
-                <span>Choose which distracting applications are restricted during a session.</span>
-              </li>
-              <li>
-                <strong>Commitment-oriented locking</strong>
-                <span>Sessions are designed to discourage impulsive exits once they have started.</span>
-              </li>
-              <li>
-                <strong>Essential calls stay accessible</strong>
-                <span>Phone calls remain available during focus sessions.</span>
-              </li>
-              <li>
-                <strong>Minimalist interface</strong>
-                <span>A distraction-free design that gets out of your way.</span>
-              </li>
-            </ul>
-          </div>
-
-          <div class="card">
-            <h3 style="margin-bottom:20px;">Development status</h3>
-            <ul class="status-list">
-              <li><span>Current platform</span><span class="tag active">Android</span></li>
-              <li><span>Stage</span><span class="tag active">Functional prototype</span></li>
-              <li><span>Testing</span><span class="tag active">Early users</span></li>
-              <li><span>Google Play</span><span class="tag">Not yet available</span></li>
-              <li><span>iOS, Web, Windows</span><span class="tag">Planned, not started</span></li>
-            </ul>
-            <p style="margin-top:24px;">
-              LockedIn has progressed from an idea into functional Android prototype development. We have begun testing the
-              experience with early users and are continuously working to improve reliability, usability and the overall
-              focus experience. LockedIn is not yet a fully released commercial product.
-            </p>
-            <p class="muted-note" style="margin-top:12px;">
-              Planned platforms are our ambition, not current availability. Android is our current development focus.
-            </p>
-            <div class="code-box">
-              <span class="label">Early access code</span>
-              <div class="code">LOCKEDIN3DAY</div>
-              <p>Temporary code for early testers. Valid for approximately 3 days.</p>
-            </div>
-          </div>
-
-          <div class="card" id="download">
-            <h3>Get the early Android build</h3>
-            <p style="margin-bottom:20px;">
-              LockedIn is in active prototype development. The Android test build is shared directly with early testers.
-            </p>
-            <a href="#" class="btn btn-primary" aria-disabled="true" tabindex="-1">Download link pending verification</a>
-            <div class="notice">
-              <strong>Early Android test build</strong>
-              <p>
-                LockedIn is currently distributed as an early development build outside the Google Play Store. Android devices may
-                display a Google Play Protect warning when installing applications obtained from external sources.
-              </p>
-              <p>
-                This warning can occur with applications that have not gone through Google's Play Store verification and distribution
-                process. It does not, by itself, establish that an application is malicious.
-              </p>
-              <p>
-                Please download only from our verified official distribution source. Review the requested permissions and installation
-                information before proceeding. Do not disable Play Protect to install this build.
-              </p>
-              <p><a href="#install-guide" style="color:var(--accent);">Read the installation instructions</a></p>
-            </div>
-            <p class="muted-note" style="margin-top:16px;">
-              Installation instructions and the verified download link will be published here before the build is shared publicly.
-            </p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ECOSYSTEM / FUTURE -->
-    <section id="future" aria-labelledby="future-title">
-      <div class="container">
-        <div class="section-head">
-          <span class="eyebrow">The future of LockedIn</span>
-          <h2 id="future-title">Built for Android first. Designed to reach further.</h2>
-          <p class="section-lead">
-            Our ambition is not Android-only. We intend to bring LockedIn to other environments where people meet digital distractions,
-            subject to platform capabilities and restrictions. None of the platforms below are available today except Android.
-          </p>
-        </div>
-        <div class="platforms">
-          <article class="platform current">
-            <div class="platform-top"><h3>Android</h3><span class="tag active">Current focus</span></div>
-            <p>The functional prototype and ongoing testing are focused here.</p>
-          </article>
-          <article class="platform">
-            <div class="platform-top"><h3>iOS</h3><span class="tag">Planned</span></div>
-            <p>Bringing the LockedIn experience to Apple mobile devices, subject to platform restrictions.</p>
-          </article>
-          <article class="platform">
-            <div class="platform-top"><h3>Web</h3><span class="tag">Planned</span></div>
-            <p>Extending focus tools beyond smartphones.</p>
-          </article>
-          <article class="platform">
-            <div class="platform-top"><h3>Windows</h3><span class="tag">Ambition</span></div>
-            <p>Extending intentional focus to desktop environments.</p>
-          </article>
-          <article class="platform">
-            <div class="platform-top"><h3>Other platforms</h3><span class="tag">Exploring</span></div>
-            <p>Additional environments as the product and market evolve.</p>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- WHY DRIFTLESS -->
-    <section id="why" aria-labelledby="why-title">
-      <div class="container">
-        <div class="section-head">
-          <span class="eyebrow">Why Driftless</span>
-          <h2 id="why-title">We don't believe productivity should be complicated.</h2>
-          <p class="section-lead">
-            Most tools ask you to adapt to them. We start with the people who will use them and build around their specific challenges.
-          </p>
-        </div>
-        <div class="diff-grid">
-          <article class="diff">
-            <span class="tag-label">01 · HUMAN-CENTRED</span>
-            <h3>Start with real experiences</h3>
-            <p>We begin with the actual frustrations people describe about their attention and build from there.</p>
-          </article>
-          <article class="diff">
-            <span class="tag-label">02 · PURPOSE-BUILT</span>
-            <h3>Solve specific challenges</h3>
-            <p>Rather than forcing everyone into one solution, we design tools around particular problems and the people who have them.</p>
-          </article>
-          <article class="diff">
-            <span class="tag-label">03 · ACCESSIBLE</span>
-            <h3>Approachable by default</h3>
-            <p>Meaningful productivity tools should be simple to understand, quick to start and easy to live with.</p>
-          </article>
-          <article class="diff">
-            <span class="tag-label">04 · CONTINUOUSLY EVOLVING</span>
-            <h3>Build, test, learn, improve</h3>
-            <p>We ship prototypes, listen to testers and change direction when the evidence says we should.</p>
-          </article>
-          <article class="diff" style="grid-column: 1 / -1;">
-            <span class="tag-label">05 · LONG-TERM THINKING</span>
-            <h3>Room to grow</h3>
-            <p>Each product should strengthen a shared philosophy: technology that works for people. We are building a company that can carry that philosophy for years.</p>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- WHO WE BUILD FOR -->
-    <section id="audiences" aria-labelledby="audiences-title">
-      <div class="container">
-        <div class="section-head">
-          <span class="eyebrow">Who we build for</span>
-          <h2 id="audiences-title">Different goals. Different challenges. One commitment to doing more with your time.</h2>
-        </div>
-        <div class="audience-grid">
-          <article class="audience-card"><h3>Students</h3><p>Longer stretches of uninterrupted study, with fewer reasons to reach for the phone.</p></article>
-          <article class="audience-card"><h3>Professionals</h3><p>Protected time for deep work, and habits that survive a busy inbox.</p></article>
-          <article class="audience-card"><h3>Entrepreneurs</h3><p>Focus for the work only you can do, without the constant pull of notifications.</p></article>
-          <article class="audience-card"><h3>Creators</h3><p>Room to write, design, record and build without the feed interrupting every hour.</p></article>
-          <article class="audience-card"><h3>Families</h3><p>Healthier digital boundaries that parents and children can agree on together.</p></article>
-          <article class="audience-card"><h3>Organizations</h3><p>Environments where teams can concentrate and do their best work. Planned for future development.</p></article>
-        </div>
-        <p class="muted-note" style="margin-top:24px;">
-          Not every audience has a dedicated Driftless product today. LockedIn is currently the only product in development.
-        </p>
-      </div>
-    </section>
-
-    <!-- APPROACH -->
-    <section id="approach" aria-labelledby="approach-title">
-      <div class="container">
-        <div class="section-head">
-          <span class="eyebrow">Our approach</span>
-          <h2 id="approach-title">How we build.</h2>
-        </div>
-        <ol class="process">
-          <li><span class="p-num">01</span><h3>Identify</h3><p>Understand real problems and opportunities.</p></li>
-          <li><span class="p-num">02</span><h3>Imagine</h3><p>Explore better ways of addressing those challenges.</p></li>
-          <li><span class="p-num">03</span><h3>Build</h3><p>Translate ideas into practical technology.</p></li>
-          <li><span class="p-num">04</span><h3>Test</h3><p>Put products into real-world use and collect feedback.</p></li>
-          <li><span class="p-num">05</span><h3>Evolve</h3><p>Continuously improve and expand.</p></li>
-        </ol>
-      </div>
-    </section>
-
-    <!-- ABOUT -->
-    <section id="about" aria-labelledby="about-title">
-      <div class="container about-grid">
-        <div class="about-body">
-          <span class="eyebrow">About Driftless</span>
-          <h2 id="about-title" style="margin-bottom:24px;">A technology company focused on intentional technology use.</h2>
-          <p>
-            Driftless Incorporated is a technology company focused on developing practical digital solutions that help people
-            interact with technology more intentionally.
-          </p>
-          <p>
-            Driven by a belief that technology should empower rather than distract, we are building a growing portfolio of products
-            designed around productivity, attention management and digital experiences.
-          </p>
-          <p>
-            Our journey begins with LockedIn, a digital focus application designed to help individuals take control of distractions.
-            Our ambitions extend much further. We envision a future where Driftless becomes a recognizable name in digital productivity,
-            creating solutions for individuals, institutions and organizations across different environments.
-          </p>
-        </div>
-        <aside>
-          <ul class="about-facts" aria-label="Company facts">
-            <li><span>Company</span><span>Driftless Incorporated</span></li>
-            <li><span>Website</span><span>driftlessinc.com</span></li>
-            <li><span>Flagship product</span><span>LockedIn</span></li>
-            <li><span>Product stage</span><span>Android prototype</span></li>
-            <li><span>Contact</span><span>hello@driftlessinc.com</span></li>
-          </ul>
-        </aside>
-      </div>
-    </section>
-
-    <!-- CONTACT -->
-    <section id="contact" aria-labelledby="contact-title">
-      <div class="container contact-grid">
-        <div>
-          <span class="eyebrow">Contact &amp; partnerships</span>
-          <h2 id="contact-title">Let's create something that matters.</h2>
-          <p class="section-lead">
-            We welcome conversations with potential partners, investors, developers, technology professionals, institutions,
-            innovation hubs, early adopters and customers.
-          </p>
-          <ul class="contact-list">
-            <li>Partnerships and institutional collaboration</li>
-            <li>Investment enquiries</li>
-            <li>Developer and technical collaboration</li>
-            <li>Early testing and product feedback</li>
-            <li>Press and general questions</li>
-          </ul>
-          <p style="margin-top:32px; font-size:0.85rem; color:var(--text-dim);">Email</p>
-          <a class="contact-email" href="mailto:hello@driftlessinc.com">hello@driftlessinc.com</a>
-        </div>
-
-        <form class="contact-form" id="contact-form" novalidate>
-          <div class="form-row">
-            <div class="field">
-              <label for="name">Name</label>
-              <input type="text" id="name" name="name" autocomplete="name" placeholder="Your name" required>
-            </div>
-            <div class="field">
-              <label for="email">Email</label>
-              <input type="email" id="email" name="email" autocomplete="email" placeholder="you@example.com" required>
-            </div>
-          </div>
-          <div class="form-row">
-            <div class="field">
-              <label for="organization">Organization <span class="opt">(optional)</span></label>
-              <input type="text" id="organization" name="organization" autocomplete="organization" placeholder="Company or institution">
-            </div>
-            <div class="field">
-              <label for="inquiry">Inquiry type</label>
-              <select id="inquiry" name="inquiry" required>
-                <option value="General inquiry">General inquiry</option>
-                <option value="Partnership">Partnership</option>
-                <option value="Investment">Investment</option>
-                <option value="Product feedback">Product feedback</option>
-                <option value="Technical collaboration">Technical collaboration</option>
-                <option value="Other">Other</option>
-              </select>
-            </div>
-          </div>
-          <div class="field">
-            <label for="message">Message</label>
-            <textarea id="message" name="message" placeholder="How can we help?" required></textarea>
-          </div>
-          <p class="form-error" id="form-error" role="alert">Please complete your name, email and message.</p>
-          <button type="submit" class="btn btn-primary" style="justify-self:start;">Send message</button>
-          <p class="form-note">
-            Submitting opens your email app addressed to hello@driftlessinc.com with your message filled in. No data is stored on this website.
-          </p>
-        </form>
-      </div>
-    </section>
-
-    <!-- LEGAL PLACEHOLDERS -->
-    <section class="legal" id="privacy" aria-labelledby="privacy-title">
-      <div class="container">
-        <article>
-          <span class="eyebrow">Privacy policy</span>
-          <h2 id="privacy-title" style="font-size:1.6rem;">Privacy policy</h2>
-          <p style="margin-top:16px;">[Placeholder. Full privacy policy to be reviewed and published before launch.]</p>
-        </article>
-      </div>
-    </section>
-    <section class="legal" id="terms" aria-labelledby="terms-title" style="border-top:1px solid var(--border);">
-      <div class="container">
-        <article>
-          <span class="eyebrow">Terms of use</span>
-          <h2 id="terms-title" style="font-size:1.6rem;">Terms of use</h2>
-          <p style="margin-top:16px;">[Placeholder. Terms of use to be reviewed and published before launch.]</p>
-        </article>
-      </div>
-    </section>
-
-    <section class="legal" id="install-guide" aria-labelledby="install-title" style="border-top:1px solid var(--border);">
-      <div class="container">
-        <article>
-          <span class="eyebrow">Installation guide</span>
-          <h2 id="install-title" style="font-size:1.6rem;">Installing the Android test build</h2>
-          <p style="margin-top:16px;">[Placeholder. Step-by-step installation instructions will be published here once the verified download source is confirmed.]</p>
-        </article>
-      </div>
-    </section>
-
-  </main>
-
-  <footer class="site-footer">
-    <div class="container">
-      <div class="footer-inner">
-        <div class="footer-brand">
-          <a href="#top" class="brand"><span class="brand-mark" aria-hidden="true"></span><span>Driftless Incorporated</span></a>
-          <p>Practical digital productivity tools for intentional technology use. Technology that works for you.</p>
-        </div>
-        <nav class="footer-col" aria-label="Company">
-          <h4>Company</h4>
-          <ul>
-            <li><a href="#about">About</a></li>
-            <li><a href="#vision">Our vision</a></li>
-            <li><a href="#contact">Contact</a></li>
-          </ul>
-        </nav>
-        <nav class="footer-col" aria-label="Products">
-          <h4>Products</h4>
-          <ul>
-            <li><a href="#lockedin">LockedIn</a></li>
-            <li><a href="#download">Early Android build</a></li>
-            <li><a href="#future">Roadmap</a></li>
-          </ul>
-        </nav>
-        <nav class="footer-col" aria-label="Legal">
-          <h4>Legal</h4>
-          <ul>
-            <li><a href="#privacy">Privacy policy</a></li>
-            <li><a href="#terms">Terms of use</a></li>
-            <li><a href="mailto:hello@driftlessinc.com">hello@driftlessinc.com</a></li>
-          </ul>
-        </nav>
-      </div>
-      <div class="footer-bottom">
-        <span>© 2026 Driftless Incorporated. All rights reserved.</span>
-        <span>driftlessinc.com</span>
       </div>
     </div>
+
+    <section id="thinking">
+      <div class="wrap">
+        <div class="section-head">
+          <div class="section-index">01 / The premise</div>
+          <h2>The next era of technology should expand human agency.</h2>
+          <p class="section-intro">We have more access to information, tools and people than at any point in history. Yet the digital environments we rely on can fragment our attention, scatter our work and make it harder to follow through on what matters.</p>
+        </div>
+        <div class="thesis">
+          <article>
+            <div class="number">A — THE SHIFT</div>
+            <h3>Work is being redefined.</h3>
+            <p>Learning, building, earning and creating increasingly happen across digital spaces. The boundaries between them are changing, and the tools we use should evolve with them.</p>
+          </article>
+          <article>
+            <div class="number">B — THE GAP</div>
+            <h3>Access alone is not enough.</h3>
+            <p>Having information and powerful tools available does not automatically help people use them well. People need environments that support intention, continuity and action.</p>
+          </article>
+          <article>
+            <div class="number">C — OUR RESPONSE</div>
+            <h3>Build for purposeful action.</h3>
+            <p>We are interested in technology that helps people direct their attention, bring their work together and make better use of their capabilities.</p>
+          </article>
+          <article>
+            <div class="number">D — THE AMBITION</div>
+            <h3>More than another utility.</h3>
+            <p>We see an opportunity to create connected digital environments for the many ways people work, learn, collaborate and create.</p>
+          </article>
+        </div>
+        <p class="statement">The question is no longer only what technology can do. It is <span>what people can do with technology working alongside them.</span></p>
+      </div>
+    </section>
+
+    <section class="product-section" id="lockedin">
+      <div class="wrap">
+        <div class="section-head">
+          <div class="section-index">02 / First product</div>
+          <h2>Meet LockedIn.</h2>
+          <p class="section-intro">A place to lock in. LockedIn is our first step towards a more intentional digital work environment: bringing focus, useful resources and the people you work with into one place.</p>
+        </div>
+        <div class="product-top">
+          <div class="product-name">
+            <div class="product-symbol" aria-hidden="true">↗</div>
+            <div><h3>LockedIn</h3><p>A Driftless product</p></div>
+          </div>
+          <div class="status">Android prototype in development</div>
+        </div>
+        <div class="product-grid">
+          <div class="product-main">
+            <h3>Make room for the work that matters.</h3>
+            <p>LockedIn begins with a simple conviction: people should be able to choose what deserves their attention and create the conditions to follow through. Its current Android prototype focuses on intentional focus sessions and reducing digital distraction.</p>
+            <p>But the ambition goes further than a timer or an app blocker. We are working towards a digital coworking environment people can carry with them — a place to focus, learn, create and work with others.</p>
+            <div class="status-note"><strong>Where it stands:</strong> an Android prototype and focus functionality have been developed. LockedIn is not yet publicly launched. The broader platform capabilities described here are part of the product direction, not claims of features already released.</div>
+          </div>
+          <aside class="product-side">
+            <div class="side-label">The product direction</div>
+            <div class="capability"><strong>Focus</strong><span>Intentional sessions that help people protect time for meaningful work.</span></div>
+            <div class="capability"><strong>Personal workspace</strong><span>A home for the documents, materials and resources people use to learn and create.</span></div>
+            <div class="capability"><strong>Intelligence and assistance</strong><span>AI tools and agents that can support research, learning and execution.</span></div>
+            <div class="capability"><strong>People and collaboration</strong><span>Shared work sessions, communication and ways to build alongside others.</span></div>
+            <div class="capability"><strong>Knowledge from practitioners</strong><span>Expert-led learning and practical knowledge from people with experience to share.</span></div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section id="horizon">
+      <div class="wrap">
+        <div class="section-head">
+          <div class="section-index">03 / The horizon</div>
+          <h2>One environment. Many ways to make progress.</h2>
+          <p class="section-intro">The long-term direction is a connected platform for personal work, professional work and learning. These are areas we intend to build into — not a list of capabilities we claim are already available.</p>
+        </div>
+        <div class="horizon-grid">
+          <article class="horizon">
+            <div class="phase">01 / Personal work</div>
+            <h3>Build what matters to you.</h3>
+            <p>A workspace for independent builders, creators and people pursuing goals of their own — with the resources and assistance to move ideas forward.</p>
+            <small>PRODUCT DIRECTION</small>
+          </article>
+          <article class="horizon">
+            <div class="phase">02 / Work together</div>
+            <h3>Make collaboration feel closer.</h3>
+            <p>Digital spaces where teams and individuals can focus together, communicate and make progress without constantly switching between disconnected tools.</p>
+            <small>PRODUCT DIRECTION</small>
+          </article>
+          <article class="horizon">
+            <div class="phase">03 / Learning</div>
+            <h3>Learn from people who do.</h3>
+            <p>Access to useful knowledge, guided learning and practical instruction from teachers, experts and practitioners across different fields.</p>
+            <small>PRODUCT DIRECTION</small>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="wrap principle">
+        <div class="section-index">04 / Our principle</div>
+        <blockquote>Technology should not simply occupy people's time. It should help them <span>do something with it.</span></blockquote>
+        <div class="principle-copy">
+          <p>We are not interested in building technology for its own sake. We want to create products that make useful capabilities easier to access and put to work.</p>
+          <p>That means thinking beyond isolated features: considering the environment around the work, the knowledge needed to do it, the people who make it better and the tools that can help carry it forward.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="company">
+      <div class="wrap">
+        <div class="section-head">
+          <div class="section-index">05 / The company</div>
+          <h2>Building from possibility.</h2>
+        </div>
+        <div class="about">
+          <div class="about-copy">
+            <p>Driftless Incorporated is a technology company exploring how digital products can expand human capacity to work, learn and create.</p>
+            <p>We are starting with LockedIn and a focused problem: helping people take back control of their attention and create the conditions for meaningful work. From that foundation, we intend to build towards a broader environment that connects the tools, knowledge and people involved in getting things done.</p>
+            <p>Our ambition is global. Our starting point is the belief that transformative technology should be built wherever there is the will and ability to build it.</p>
+          </div>
+          <div class="about-aside">
+            <div class="fact"><span>Company</span><span>Driftless Incorporated</span></div>
+            <div class="fact"><span>First product</span><span>LockedIn</span></div>
+            <div class="fact"><span>Focus</span><span>Human work, learning & creation</span></div>
+            <div class="fact"><span>Stage</span><span>Early-stage development</span></div>
+            <div class="fact"><span>Website</span><span>driftlessinc.com</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="wrap contact">
+        <div>
+          <div class="section-index">06 / Start a conversation</div>
+          <h2>Good things begin with a conversation.</h2>
+        </div>
+        <div class="contact-right">
+          <p>For partnerships, opportunities, investment conversations or simply to learn more about what we're building, reach out.</p>
+          <a class="email" href="mailto:hello@driftlessinc.com">hello@driftlessinc.com ↗</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap footer-inner">
+      <a class="brand" href="#top"><span class="mark">D</span><span>DRIFTLESS</span></a>
+      <span>© <span id="year">2026</span> Driftless Incorporated. All rights reserved.</span>
+      <div class="footer-links"><a href="#top">Back to top ↑</a><a href="mailto:hello@driftlessinc.com">Contact</a></div>
+    </div>
   </footer>
-
   <script>
-    (function () {
-      var toggle = document.querySelector('.nav-toggle');
-      var menu = document.getElementById('mobile-menu');
-      if (toggle && menu) {
-        toggle.addEventListener('click', function () {
-          var open = toggle.getAttribute('aria-expanded') === 'true';
-          toggle.setAttribute('aria-expanded', String(!open));
-          toggle.setAttribute('aria-label', open ? 'Open menu' : 'Close menu');
-          menu.classList.toggle('open', !open);
-        });
-        menu.querySelectorAll('a').forEach(function (link) {
-          link.addEventListener('click', function () {
-            toggle.setAttribute('aria-expanded', 'false');
-            toggle.setAttribute('aria-label', 'Open menu');
-            menu.classList.remove('open');
-          });
-        });
-      }
-
-      var form = document.getElementById('contact-form');
-      var errorBox = document.getElementById('form-error');
-      if (form) {
-        form.addEventListener('submit', function (event) {
-          event.preventDefault();
-          if (!form.checkValidity()) {
-            errorBox.classList.add('visible');
-            form.reportValidity();
-            return;
-          }
-          errorBox.classList.remove('visible');
-
-          var data = new FormData(form);
-          var subject = '[' + data.get('inquiry') + '] Website enquiry from ' + data.get('name');
-          var body = [
-            'Name: ' + data.get('name'),
-            'Email: ' + data.get('email'),
-            'Organization: ' + (data.get('organization') || 'Not provided'),
-            'Inquiry type: ' + data.get('inquiry'),
-            '',
-            data.get('message')
-          ].join('\n');
-
-          window.location.href = 'mailto:hello@driftlessinc.com'
-            + '?subject=' + encodeURIComponent(subject)
-            + '&body=' + encodeURIComponent(body);
-        });
-      }
-    })();
+    const menuButton = document.querySelector('.menu-button');
+    const navLinks = document.querySelector('.navlinks');
+    menuButton.addEventListener('click', () => {
+      const expanded = menuButton.getAttribute('aria-expanded') === 'true';
+      menuButton.setAttribute('aria-expanded', String(!expanded));
+      navLinks.classList.toggle('open', !expanded);
+    });
+    navLinks.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => {
+        navLinks.classList.remove('open');
+        menuButton.setAttribute('aria-expanded', 'false');
+      });
+    });
+    document.getElementById('year').textContent = new Date().getFullYear();
   </script>
-
 </body>
 </html>
